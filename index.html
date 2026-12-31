@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140c14" id="meta-theme-color" />
+  <title>Happy New Year &amp; Happy 1st Anniversary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-recipient stage-1">
+  <!-- Ambient Desktop Studio Backdrop -->
+  <div class="desktop-backdrop" aria-hidden="true">
+    <div class="backdrop-orb orb-1"></div>
+    <div class="backdrop-orb orb-2"></div>
+    <div class="backdrop-orb orb-3"></div>
+    <div class="backdrop-grain"></div>
+  </div>
+
+  <!-- Outer Workspace: Holds optional Desktop Controls + Phone Frame + Optional Split Studio -->
+  <div class="workspace" id="workspace">
+    <!-- Subtle Desktop Left Brand Rail (Hidden on mobile & locked recipient links) -->
+    <aside class="desktop-rail" id="desktop-rail" aria-label="Experience Controls">
+      <div class="rail-brand">
+        <span class="rail-sparkle" aria-hidden="true">✦</span>
+        <div>
+          <p class="rail-eyebrow">New Year &amp; 1st Anniversary</p>
+          <h1 class="rail-title">Interactive Surprise</h1>
+        </div>
+      </div>
+
+      <div class="rail-stages" id="rail-stages" role="navigation" aria-label="Jump to stage">
+        <button class="rail-stage-btn active" data-goto="1">
+          <span class="stage-num">01</span>
+          <span class="stage-label">Lock Screen</span>
+        </button>
+        <button class="rail-stage-btn" data-goto="2">
+          <span class="stage-num">02</span>
+          <span class="stage-label">Sealed Envelope</span>
+        </button>
+        <button class="rail-stage-btn" data-goto="3">
+          <span class="stage-num">03</span>
+          <span class="stage-label">Love Letter</span>
+        </button>
+        <button class="rail-stage-btn" data-goto="4">
+          <span class="stage-num">04</span>
+          <span class="stage-label">Certificate</span>
+        </button>
+        <button class="rail-stage-btn" data-goto="5">
+          <span class="stage-num">05</span>
+          <span class="stage-label">Memory Board</span>
+        </button>
+        <button class="rail-stage-btn" data-goto="6">
+          <span class="stage-num">06</span>
+          <span class="stage-label">The Proposal</span>
+        </button>
+      </div>
+
+      <div class="rail-actions">
+        <button class="rail-primary-btn" id="open-studio-desktop" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Customize Studio
+        </button>
+        <button class="rail-secondary-btn" id="copy-link-desktop" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copy Share Link
+        </button>
+      </div>
+
+      <p class="rail-hint">
+        Shared recipient links automatically hide this panel so she only sees the magic inside the phone.
+      </p>
+    </aside>
+
+    <!-- Phone Viewport Shell (Edge-to-edge on mobile, boutique iPhone frame on desktop) -->
+    <main class="phone-stage-wrap" id="phone-stage-wrap">
+      <div class="phone-frame" id="phone-frame">
+        <!-- Hardware speaker/Dynamic Island accent for desktop preview -->
+        <div class="phone-island" aria-hidden="true">
+          <span class="island-cam"></span>
+        </div>
+
+        <!-- Global In-Phone Top Utility Bar (Music toggle + subtle Studio icon) -->
+        <div class="app-chrome" id="app-chrome">
+          <button class="chrome-pill chrome-studio-btn" id="open-studio-mobile" type="button" aria-label="Open Customization Studio" title="Customize">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+
+          <div class="stage-dots" id="stage-dots" aria-label="Journey progress">
+            <span class="dot active" data-dot="1"></span>
+            <span class="dot" data-dot="2"></span>
+            <span class="dot" data-dot="3"></span>
+            <span class="dot" data-dot="4"></span>
+            <span class="dot" data-dot="5"></span>
+            <span class="dot" data-dot="6"></span>
+          </div>
+
+          <button class="chrome-pill chrome-music-btn" id="music-toggle" type="button" aria-label="Toggle background music" aria-pressed="false" title="Soft Romantic Music">
+            <svg class="icon-sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg class="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </button>
+        </div>
+
+        <!-- Ambient Floating Particles Layer (Hearts / Sparkles / Bokeh) -->
+        <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+        <!-- Celebration Canvas (Fireworks + Confetti in Stage 6) -->
+        <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+        <!-- Journey Stages Container -->
+        <div class="stages-viewport" id="stages-viewport">
+
+          <!-- ================================================================
+               STAGE 1: Simulated Mobile Lock-Screen Notification Intro
+               ================================================================ -->
+          <section class="stage stage-lock active" id="stage-1" data-stage="1" aria-label="Stage 1: Lock Screen Surprise">
+            <div class="lock-wallpaper" aria-hidden="true">
+              <div class="lock-glow lock-glow-a"></div>
+              <div class="lock-glow lock-glow-b"></div>
+              <div class="lock-stars" id="lock-stars"></div>
+            </div>
+
+            <!-- Simulated iOS Status Bar -->
+            <div class="ios-statusbar" aria-hidden="true">
+              <span class="ios-carrier">LoveNet</span>
+              <span class="ios-lock-icon" id="ios-lock-icon">
+                <svg width="11" height="13" viewBox="0 0 12 14" fill="currentColor">
+                  <path d="M9.5 5.5H9V4a3 3 0 0 0-6 0v1.5h-.5A1.5 1.5 0 0 0 1 7v5a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 11 12V7a1.5 1.5 0 0 0-1.5-1.5Zm-5-1.5a1.5 1.5 0 1 1 3 0v1.5h-3V4Z"/>
+                </svg>
+              </span>
+              <span class="ios-status-right">
+                <svg width="15" height="10" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.6" width="2.6" height="8.4" rx="0.8"/><rect x="12" y="0.4" width="2.6" height="10.6" rx="0.8"/></svg>
+                <svg width="20" height="10" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="2.6" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><rect x="3" y="3" width="14" height="6" rx="1.2" fill="currentColor"/><path d="M22 4.2v3.6a1.4 1.4 0 0 0 0-3.6Z" fill="currentColor" opacity="0.6"/></svg>
+              </span>
+            </div>
+
+            <div class="lock-clock-block">
+              <p class="lock-date" id="ui-lock-date">Thursday, January 1</p>
+              <div class="lock-time" id="ui-lock-time">12:00</div>
+              <p class="lock-subtitle">Happy New Year &amp; 1st Anniversary</p>
+            </div>
+
+            <div class="lock-notifications">
+              <article class="ios-notif notif-1">
+                <div class="notif-icon icon-screentime" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+                </div>
+                <div class="notif-body">
+                  <div class="notif-meta">
+                    <span class="notif-app">SCREEN TIME · WEEKLY RECAP</span>
+                    <span class="notif-ago">now</span>
+                  </div>
+                  <p class="notif-text" id="ui-notif-1">Mostly our late-night chats. Again.</p>
+                </div>
+              </article>
+
+              <article class="ios-notif notif-2">
+                <div class="notif-icon icon-calendar" aria-hidden="true">
+                  <span class="cal-top">JAN</span>
+                  <span class="cal-day">1</span>
+                </div>
+                <div class="notif-body">
+                  <div class="notif-meta">
+                    <span class="notif-app">CALENDAR REMINDER</span>
+                    <span class="notif-ago">1m ago</span>
+                  </div>
+                  <p class="notif-title" id="ui-notif-2-title">New Year + 1st Anniversary</p>
+                  <p class="notif-text" id="ui-notif-2">One big question is still waiting...</p>
+                </div>
+              </article>
+
+              <article class="ios-notif notif-3">
+                <div class="notif-icon icon-memories" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+                <div class="notif-body">
+                  <div class="notif-meta">
+                    <span class="notif-app">MEMORIES · 365 DAYS</span>
+                    <span class="notif-ago">2m ago</span>
+                  </div>
+                  <p class="notif-title" id="ui-notif-3-title">365 Days Together</p>
+                  <p class="notif-text" id="ui-notif-3">Same favorite smile, 1,000+ times.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Glowing Hero Notification CTA -->
+            <div class="lock-bottom">
+              <button class="hero-notif" id="btn-open-surprise" type="button">
+                <span class="hero-notif-pulse" aria-hidden="true"></span>
+                <span class="hero-notif-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+                <span class="hero-notif-copy">
+                  <span class="hero-notif-kicker">FOR YOU · JUST NOW</span>
+                  <span class="hero-notif-msg" id="ui-hero-notif">Someone special sent you a New Year &amp; Anniversary surprise — <strong>Tap to open</strong></span>
+                </span>
+                <span class="hero-notif-chevron" aria-hidden="true">›</span>
+              </button>
+              <p class="tap-helper" aria-hidden="true">
+                <span class="tap-dot"></span> tap the glowing notification
+              </p>
+
+              <div class="ios-quick-actions" aria-hidden="true">
+                <span class="quick-circle">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18"/><path d="M8 2h8l-1 5H9L8 2z"/><path d="M9 7v11a3 3 0 0 0 6 0V7"/></svg>
+                </span>
+                <span class="ios-home-bar"></span>
+                <span class="quick-circle">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               STAGE 2: Animated Envelope & Welcome Card
+               ================================================================ -->
+          <section class="stage stage-envelope" id="stage-2" data-stage="2" aria-label="Stage 2: Animated Envelope">
+            <div class="pastel-bg" aria-hidden="true"></div>
+            <div class="stage-scroll">
+              <div class="stage-inner envelope-stage-inner">
+                <p class="stage-eyebrow" id="ui-envelope-eyebrow">A Little Keepsake</p>
+
+                <!-- 3D Interactive Envelope -->
+                <div class="envelope-scene" id="envelope-scene">
+                  <div class="envelope-wrapper" id="envelope-wrapper" role="button" tabindex="0" aria-label="Tap to open the sealed envelope">
+                    <div class="envelope-shadow"></div>
+                    <div class="envelope-back"></div>
+
+                    <!-- Mini preview card peeking inside -->
+                    <div class="envelope-card-preview">
+                      <span class="preview-heart">♥</span>
+                      <span class="preview-lines"></span>
+                    </div>
+
+                    <div class="envelope-front-left"></div>
+                    <div class="envelope-front-right"></div>
+                    <div class="envelope-front-bottom"></div>
+                    <div class="envelope-flap"></div>
+
+                    <div class="wax-seal" id="wax-seal" aria-hidden="true">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                  </div>
+                  <p class="envelope-hint" id="envelope-hint">Tap to open</p>
+                </div>
+
+                <!-- Revealed Welcome Card -->
+                <article class="welcome-card" id="welcome-card" aria-hidden="true">
+                  <div class="hug-frame">
+                    <img id="ui-hug-img" src="assets/hug-welcome.jpg" alt="Cute warm hug illustration" class="hug-img" />
+                    <span class="float-heart fh-1" aria-hidden="true">♥</span>
+                    <span class="float-heart fh-2" aria-hidden="true">✦</span>
+                    <span class="float-heart fh-3" aria-hidden="true">♥</span>
+                  </div>
+                  <span class="welcome-pill">JANUARY 1 · YEAR ONE</span>
+                  <h2 class="welcome-title" id="ui-welcome-title">Happy New Year &amp; Happy 1st Anniversary, My Love</h2>
+                  <p class="welcome-text" id="ui-welcome-text">
+                    I made a tiny corner of the internet just for us — take a breath, smile, and walk through our first year together.
+                  </p>
+                  <button class="btn-romantic-primary" id="btn-to-letter" type="button">
+                    Open the Letter <span class="btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               STAGE 3: Intimate Handwritten-Style Love Letter
+               ================================================================ -->
+          <section class="stage stage-letter" id="stage-3" data-stage="3" aria-label="Stage 3: Love Letter">
+            <div class="pastel-bg letter-bg" aria-hidden="true"></div>
+            <div class="stage-scroll">
+              <div class="stage-inner letter-stage-inner">
+                <p class="stage-eyebrow">Sealed With Love</p>
+
+                <article class="paper-letter" id="paper-letter">
+                  <!-- Delicate corner botanical accents -->
+                  <svg class="letter-floral floral-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <path d="M8 68 C10 38, 30 18, 66 10" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+                    <path d="M22 46 C14 38, 12 26, 20 22 C28 24, 30 34, 22 46 Z" fill="currentColor" opacity="0.16"/>
+                    <path d="M38 28 C34 18, 40 10, 48 12 C48 20, 44 26, 38 28 Z" fill="currentColor" opacity="0.16"/>
+                    <circle cx="28" cy="28" r="3" fill="currentColor" opacity="0.35"/>
+                    <circle cx="52" cy="14" r="2.2" fill="currentColor" opacity="0.3"/>
+                  </svg>
+                  <svg class="letter-floral floral-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                    <path d="M72 12 C70 42, 50 62, 14 70" stroke="currentColor" stroke-width="1.2" opacity="0.55"/>
+                    <path d="M58 34 C66 42, 68 54, 60 58 C52 56, 50 46, 58 34 Z" fill="currentColor" opacity="0.16"/>
+                    <path d="M42 52 C46 62, 40 70, 32 68 C32 60, 36 54, 42 52 Z" fill="currentColor" opacity="0.16"/>
+                    <circle cx="52" cy="52" r="3" fill="currentColor" opacity="0.35"/>
+                  </svg>
+
+                  <div class="letter-stamp" aria-hidden="true">
+                    <span>JAN 01</span>
+                    <small>♥</small>
+                  </div>
+
+                  <p class="letter-salutation" id="ui-letter-salutation">Dear My Love,</p>
+
+                  <div class="letter-body" id="ui-letter-body">
+                    <!-- Rendered dynamically from state paragraphs -->
+                  </div>
+
+                  <div class="letter-signoff-block">
+                    <p class="letter-signoff-line" id="ui-letter-signoff">Forever yours,</p>
+                    <p class="letter-signature" id="ui-letter-sender">Your Person</p>
+                  </div>
+                </article>
+
+                <div class="stage-nav">
+                  <button class="btn-soft-nav" data-goto="2" type="button">← Back</button>
+                  <button class="btn-romantic-primary" data-goto="4" type="button">Next <span class="btn-arrow">→</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               STAGE 4: Playful & Official "1st Anniversary & Partner" Certificate
+               ================================================================ -->
+          <section class="stage stage-certificate" id="stage-4" data-stage="4" aria-label="Stage 4: Official Certificate">
+            <div class="pastel-bg cert-bg" aria-hidden="true"></div>
+            <div class="stage-scroll">
+              <div class="stage-inner cert-stage-inner">
+                <p class="stage-eyebrow">Official Keepsake</p>
+
+                <article class="certificate-card" id="certificate-card">
+                  <div class="cert-outer-border">
+                    <div class="cert-inner-border">
+                      <!-- Decorative corners -->
+                      <span class="cert-corner cc-tl" aria-hidden="true"></span>
+                      <span class="cert-corner cc-tr" aria-hidden="true"></span>
+                      <span class="cert-corner cc-bl" aria-hidden="true"></span>
+                      <span class="cert-corner cc-br" aria-hidden="true"></span>
+
+                      <div class="cert-crest" aria-hidden="true">
+                        <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+                          <circle cx="24" cy="24" r="16.5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.2"/>
+                          <path d="M24 31.5l-1.1-1C18.8 26.9 16 24.4 16 21.3c0-2.5 2-4.4 4.4-4.4 1.4 0 2.7.7 3.6 1.7.9-1 2.2-1.7 3.6-1.7 2.4 0 4.4 1.9 4.4 4.4 0 3.1-2.8 5.6-6.9 9.2l-1.1 1z" fill="currentColor"/>
+                        </svg>
+                      </div>
+
+                      <p class="cert-kicker">OFFICIAL RECORD · EST. JANUARY 1</p>
+                      <h2 class="cert-title" id="ui-cert-title">Certificate of Official Forever-ness &amp; 1st Anniversary</h2>
+                      <p class="cert-subtitle" id="ui-cert-subtitle">Read carefully, tick honestly</p>
+
+                      <div class="cert-names">
+                        Awarded to <strong id="ui-cert-her">My Love</strong> · Issued by <strong id="ui-cert-me">Your Person</strong>
+                      </div>
+
+                      <div class="cert-divider" aria-hidden="true"><span>✦</span></div>
+
+                      <div class="cert-checklist" id="cert-checklist" role="group" aria-label="Certificate acknowledgements">
+                        <!-- Rendered dynamically -->
+                      </div>
+
+                      <p class="cert-gate-msg" id="cert-gate-msg" aria-live="polite">
+                        Tick all 4 promises to make it official (<span id="cert-count">0</span>/4)
+                      </p>
+
+                      <div class="cert-footer">
+                        <div>
+                          <span class="cert-meta-label">TERM</span>
+                          <span class="cert-meta-val" id="ui-cert-term">Forever</span>
+                        </div>
+                        <span class="cert-sep" aria-hidden="true"></span>
+                        <div>
+                          <span class="cert-meta-label">NOTICE PERIOD</span>
+                          <span class="cert-meta-val" id="ui-cert-notice">None</span>
+                        </div>
+                        <span class="cert-sep" aria-hidden="true"></span>
+                        <div>
+                          <span class="cert-meta-label">EFFECTIVE</span>
+                          <span class="cert-meta-val" id="ui-cert-effective">January 1st</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <button class="btn-download-cert" id="btn-download-cert" type="button">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Download Certificate (PNG)
+                </button>
+
+                <div class="stage-nav">
+                  <button class="btn-soft-nav" data-goto="3" type="button">← Back</button>
+                  <button class="btn-romantic-primary" id="btn-cert-continue" type="button">Continue <span class="btn-arrow">→</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               STAGE 5: Pinned Polaroid Memory Board (Exact 3-Photo Layout)
+               ================================================================ -->
+          <section class="stage stage-board" id="stage-5" data-stage="5" aria-label="Stage 5: Memory Board">
+            <div class="cork-bg" aria-hidden="true"></div>
+            <div class="stage-scroll">
+              <div class="stage-inner board-stage-inner">
+                <p class="stage-eyebrow board-eyebrow">Our Scrapbook</p>
+                <h2 class="board-title" id="ui-board-title">365 Days of Little Moments, Pinned Just for You</h2>
+
+                <!-- Row 1: Photo 1 (Top-Left Polaroid) + Reasons Why I Love You -->
+                <div class="board-row row-1">
+                  <figure class="polaroid polaroid-1" data-photo-zoom="1" role="button" tabindex="0" aria-label="Zoom memory photo 1">
+                    <span class="pushpin pin-rose" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img id="ui-photo-1" src="assets/memory-1.jpg" alt="Memory 1" />
+                    </div>
+                    <figcaption class="polaroid-cap" id="ui-cap-1">My Favorite Person</figcaption>
+                  </figure>
+
+                  <aside class="note-card note-reasons">
+                    <span class="washi-tape tape-top" aria-hidden="true"></span>
+                    <h3 class="note-heading">Reasons Why I Love You</h3>
+                    <ul class="note-list" id="ui-reasons-list">
+                      <!-- Rendered dynamically -->
+                    </ul>
+                  </aside>
+                </div>
+
+                <!-- Row 2: Photo 2 (Center Polaroid) + Warm Reflection Card -->
+                <div class="board-row row-2">
+                  <figure class="polaroid polaroid-2" data-photo-zoom="2" role="button" tabindex="0" aria-label="Zoom memory photo 2">
+                    <svg class="paperclip" width="28" height="48" viewBox="0 0 28 48" fill="none" aria-hidden="true">
+                      <path d="M9 14V34C9 39.5 12.6 43 17 43C21.4 43 25 39.5 25 34V10C25 5.6 21.6 2 17.5 2C13.4 2 10 5.6 10 10V31C10 34 12.2 36 14.8 36C17.4 36 19.5 34 19.5 31V13" stroke="url(#clipGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                      <defs>
+                        <linearGradient id="clipGrad" x1="8" y1="2" x2="25" y2="43" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#f2e6dc"/>
+                          <stop offset="0.45" stop-color="#b89d8b"/>
+                          <stop offset="1" stop-color="#e4c9b8"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="polaroid-img-wrap">
+                      <img id="ui-photo-2" src="assets/memory-2.jpg" alt="Memory 2" />
+                    </div>
+                    <figcaption class="polaroid-cap" id="ui-cap-2">One Year of Magic</figcaption>
+                  </figure>
+
+                  <aside class="note-card note-reflection">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p class="reflection-text" id="ui-reflection">
+                      You're not just my partner — you're my best friend, my safe place, and my greatest blessing.
+                    </p>
+                  </aside>
+                </div>
+
+                <!-- Row 3: Photo 3 (Bottom Polaroid) + With You Card -->
+                <div class="board-row row-3">
+                  <figure class="polaroid polaroid-3" data-photo-zoom="3" role="button" tabindex="0" aria-label="Zoom memory photo 3">
+                    <span class="pushpin pin-gold" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img id="ui-photo-3" src="assets/memory-3.jpg" alt="Memory 3" />
+                    </div>
+                    <figcaption class="polaroid-cap" id="ui-cap-3">You + Me into the New Year</figcaption>
+                  </figure>
+
+                  <aside class="note-card note-withyou">
+                    <span class="washi-tape tape-corner" aria-hidden="true"></span>
+                    <h3 class="note-heading">With You</h3>
+                    <ul class="note-list check-style" id="ui-withyou-list">
+                      <!-- Rendered dynamically -->
+                    </ul>
+                  </aside>
+                </div>
+
+                <div class="board-cta-wrap">
+                  <button class="btn-soft-nav btn-board-back" data-goto="4" type="button">← Back</button>
+                  <button class="btn-romantic-primary btn-pulse-soft" data-goto="6" type="button">
+                    One Last Question <span class="btn-arrow">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               STAGE 6: The Grand New Year & Anniversary Proposal Finale
+               ================================================================ -->
+          <section class="stage stage-proposal" id="stage-6" data-stage="6" aria-label="Stage 6: The Proposal">
+            <div class="proposal-bg" aria-hidden="true">
+              <div class="bokeh bokeh-1"></div>
+              <div class="bokeh bokeh-2"></div>
+              <div class="bokeh bokeh-3"></div>
+              <div class="bokeh bokeh-4"></div>
+              <div class="bokeh bokeh-5"></div>
+            </div>
+
+            <div class="stage-scroll">
+              <div class="stage-inner proposal-stage-inner">
+                <!-- Before YES Proposal Card -->
+                <article class="proposal-card" id="proposal-card">
+                  <div class="proposal-ring-emblem" aria-hidden="true">
+                    <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                      <circle cx="24" cy="29" r="11" stroke="url(#ringGold)" stroke-width="2.6"/>
+                      <path d="M18.5 16L24 9L29.5 16L24 20.5L18.5 16Z" fill="url(#diamondGlow)" stroke="#fff3ec" stroke-width="1"/>
+                      <path d="M24 3V5.5M11 11L13 12.6M37 11L35 12.6" stroke="#f9d8c4" stroke-width="1.6" stroke-linecap="round"/>
+                      <defs>
+                        <linearGradient id="ringGold" x1="13" y1="18" x2="35" y2="40" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#fde4c8"/>
+                          <stop offset="0.5" stop-color="#d79b7e"/>
+                          <stop offset="1" stop-color="#f7d1b6"/>
+                        </linearGradient>
+                        <linearGradient id="diamondGlow" x1="18" y1="9" x2="30" y2="20" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#ffffff"/>
+                          <stop offset="1" stop-color="#f9d7e0"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+
+                  <p class="proposal-kicker">MIDNIGHT · JANUARY 1ST</p>
+                  <p class="proposal-intro" id="ui-proposal-intro">
+                    We just finished our very first year together, and I don't want to start this New Year—or any future year—without asking you this...
+                  </p>
+
+                  <h2 class="proposal-question" id="ui-proposal-question">
+                    Will you be mine forever?
+                  </h2>
+                  <p class="proposal-subquestion" id="ui-proposal-subquestion">
+                    Will you marry me?
+                  </p>
+
+                  <div class="proposal-actions" id="proposal-actions">
+                    <button class="btn-yes" id="btn-yes" type="button">
+                      <span id="ui-yes-label">YES! Forever &amp; Always 💕</span>
+                    </button>
+                    <button class="btn-dodge" id="btn-dodge" type="button">
+                      <span id="ui-dodge-label">Let me think... 🙈</span>
+                    </button>
+                  </div>
+                  <p class="dodge-note" id="dodge-note" aria-live="polite"></p>
+                </article>
+
+                <!-- After YES Celebratory Keepsake Banner -->
+                <article class="celebration-card hidden" id="celebration-card" aria-live="polite">
+                  <div class="celebrate-badge">✦ FOREVER BEGINS NOW ✦</div>
+                  <div class="celebrate-hearts" aria-hidden="true">💕</div>
+                  <h2 class="celebrate-title" id="ui-celebrate-title">
+                    She Said YES!<br />Happy New Year &amp; Happy 1st Anniversary!
+                  </h2>
+                  <p class="celebrate-names" id="ui-celebrate-names">My Love &amp; Your Person</p>
+                  <p class="celebrate-date" id="ui-celebrate-date">January 1 · Our Forever Chapter</p>
+                  <p class="celebrate-note" id="ui-celebrate-note">
+                    Here's to every laugh, every midnight talk, and every New Year waiting ahead of us.
+                  </p>
+
+                  <div class="celebrate-actions">
+                    <button class="btn-yes btn-save-moment" id="btn-save-moment" type="button">
+                      Save Keepsake Card (PNG)
+                    </button>
+                    <button class="btn-glass-ghost" id="btn-more-confetti" type="button">
+                      More Fireworks 🎆
+                    </button>
+                  </div>
+                  <button class="btn-replay-link" id="btn-replay" type="button">↺ Replay from Stage 1</button>
+                </article>
+
+                <button class="btn-proposal-back" id="btn-proposal-back" data-goto="5" type="button">← Back to Memories</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Photo Lightbox Modal -->
+        <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Memory photo viewer">
+          <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">×</button>
+          <div class="lightbox-polaroid">
+            <img id="lightbox-img" src="" alt="Memory zoomed" />
+            <p id="lightbox-cap"></p>
+          </div>
+        </div>
+
+        <!-- Toast Feedback -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         CREATOR SETUP MODE (CUSTOMIZATION STUDIO)
+         ====================================================================== -->
+    <aside class="studio-panel" id="studio-panel" aria-label="Customization Studio" aria-hidden="true">
+      <div class="studio-header">
+        <div>
+          <p class="studio-eyebrow">Creator Setup Mode</p>
+          <h2 class="studio-title">Customization Studio</h2>
+        </div>
+        <button class="studio-close" id="studio-close" type="button" aria-label="Close studio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="studio-tabs" role="tablist" aria-label="Studio sections">
+        <button class="studio-tab active" data-tab="intro" role="tab" aria-selected="true">Names</button>
+        <button class="studio-tab" data-tab="letter" role="tab" aria-selected="false">Letter</button>
+        <button class="studio-tab" data-tab="cert" role="tab" aria-selected="false">Certificate</button>
+        <button class="studio-tab" data-tab="photos" role="tab" aria-selected="false">3 Photos</button>
+        <button class="studio-tab" data-tab="proposal" role="tab" aria-selected="false">Proposal</button>
+        <button class="studio-tab" data-tab="share" role="tab" aria-selected="false">Share</button>
+      </div>
+
+      <div class="studio-body">
+        <!-- TAB: Names & Intro -->
+        <div class="studio-pane active" data-pane="intro">
+          <div class="field-grid">
+            <label class="field">
+              <span>Her Name</span>
+              <input type="text" id="in-her-name" placeholder="e.g. Sophia" />
+            </label>
+            <label class="field">
+              <span>My Name</span>
+              <input type="text" id="in-my-name" placeholder="e.g. Daniel" />
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Lock Screen Time</span>
+              <select id="in-lock-time">
+                <option value="12:00">12:00 (Midnight)</option>
+                <option value="9:41">9:41 (Classic)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Lock Screen Date</span>
+              <input type="text" id="in-lock-date" placeholder="Thursday, January 1" />
+            </label>
+          </div>
+
+          <div class="studio-section-label">Stage 1 Notification Banners</div>
+          <label class="field">
+            <span>Screen Time Banner</span>
+            <input type="text" id="in-notif-1" />
+          </label>
+          <label class="field">
+            <span>Calendar Reminder Text</span>
+            <input type="text" id="in-notif-2" />
+          </label>
+          <label class="field">
+            <span>Memories Banner Text</span>
+            <input type="text" id="in-notif-3" />
+          </label>
+
+          <div class="studio-section-label">Stage 2 Welcome Card</div>
+          <label class="field">
+            <span>Welcome Greeting</span>
+            <input type="text" id="in-welcome-title" />
+          </label>
+          <label class="field">
+            <span>Sweet Intro Line</span>
+            <textarea id="in-welcome-text" rows="2"></textarea>
+          </label>
+        </div>
+
+        <!-- TAB: Love Letter -->
+        <div class="studio-pane" data-pane="letter">
+          <label class="field">
+            <span>Salutation</span>
+            <input type="text" id="in-letter-salutation" placeholder="Dear [Her Name]," />
+            <small class="field-hint">Use <code>{her}</code> or <code>{me}</code> anywhere to auto-fill names.</small>
+          </label>
+          <label class="field">
+            <span>Letter Body (blank line separates paragraphs)</span>
+            <textarea id="in-letter-body" rows="11"></textarea>
+          </label>
+          <label class="field">
+            <span>Sign-off Line</span>
+            <input type="text" id="in-letter-signoff" placeholder="Forever yours," />
+          </label>
+        </div>
+
+        <!-- TAB: Certificate -->
+        <div class="studio-pane" data-pane="cert">
+          <label class="field">
+            <span>Certificate Title</span>
+            <input type="text" id="in-cert-title" />
+          </label>
+          <label class="field">
+            <span>Subtitle</span>
+            <input type="text" id="in-cert-subtitle" />
+          </label>
+          <div class="studio-section-label">4 Interactive Promises</div>
+          <label class="field"><span>Checkbox 1</span><textarea id="in-cert-item-1" rows="2"></textarea></label>
+          <label class="field"><span>Checkbox 2</span><textarea id="in-cert-item-2" rows="2"></textarea></label>
+          <label class="field"><span>Checkbox 3</span><textarea id="in-cert-item-3" rows="2"></textarea></label>
+          <label class="field"><span>Checkbox 4</span><textarea id="in-cert-item-4" rows="2"></textarea></label>
+
+          <div class="field-grid three-col">
+            <label class="field"><span>Term</span><input type="text" id="in-cert-term" /></label>
+            <label class="field"><span>Notice</span><input type="text" id="in-cert-notice" /></label>
+            <label class="field"><span>Effective</span><input type="text" id="in-cert-effective" /></label>
+          </div>
+        </div>
+
+        <!-- TAB: 3 Photos & Memory Board -->
+        <div class="studio-pane" data-pane="photos">
+          <label class="field">
+            <span>Board Heading</span>
+            <input type="text" id="in-board-title" />
+          </label>
+
+          <div class="photo-upload-card">
+            <div class="upload-thumb-wrap">
+              <img id="thumb-photo-1" src="assets/memory-1.jpg" alt="Photo 1 preview" />
+            </div>
+            <div class="upload-meta">
+              <strong>Photo 1 · Top-Left Polaroid</strong>
+              <input type="text" id="in-cap-1" placeholder="Caption" />
+              <div class="upload-btns">
+                <label class="btn-mini-upload">Upload Photo<input type="file" accept="image/*" data-upload="1" hidden /></label>
+                <button class="btn-mini-reset" type="button" data-reset-photo="1">Default</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-upload-card">
+            <div class="upload-thumb-wrap">
+              <img id="thumb-photo-2" src="assets/memory-2.jpg" alt="Photo 2 preview" />
+            </div>
+            <div class="upload-meta">
+              <strong>Photo 2 · Center Polaroid</strong>
+              <input type="text" id="in-cap-2" placeholder="Caption" />
+              <div class="upload-btns">
+                <label class="btn-mini-upload">Upload Photo<input type="file" accept="image/*" data-upload="2" hidden /></label>
+                <button class="btn-mini-reset" type="button" data-reset-photo="2">Default</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-upload-card">
+            <div class="upload-thumb-wrap">
+              <img id="thumb-photo-3" src="assets/memory-3.jpg" alt="Photo 3 preview" />
+            </div>
+            <div class="upload-meta">
+              <strong>Photo 3 · Bottom Polaroid</strong>
+              <input type="text" id="in-cap-3" placeholder="Caption" />
+              <div class="upload-btns">
+                <label class="btn-mini-upload">Upload Photo<input type="file" accept="image/*" data-upload="3" hidden /></label>
+                <button class="btn-mini-reset" type="button" data-reset-photo="3">Default</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Reasons Why I Love You (one per line, 4 lines)</span>
+            <textarea id="in-reasons" rows="4"></textarea>
+          </label>
+          <label class="field">
+            <span>Warm Reflection Quote</span>
+            <textarea id="in-reflection" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>"With You" Bullets (one per line, 4 lines)</span>
+            <textarea id="in-withyou" rows="4"></textarea>
+          </label>
+        </div>
+
+        <!-- TAB: Proposal -->
+        <div class="studio-pane" data-pane="proposal">
+          <label class="field">
+            <span>Proposal Intro Message</span>
+            <textarea id="in-proposal-intro" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>Main Big Question</span>
+            <input type="text" id="in-proposal-question" />
+          </label>
+          <label class="field">
+            <span>Sub-Question (optional second line)</span>
+            <input type="text" id="in-proposal-subquestion" />
+          </label>
+          <div class="field-grid">
+            <label class="field">
+              <span>YES Button Label</span>
+              <input type="text" id="in-yes-label" />
+            </label>
+            <label class="field">
+              <span>Playful Button Label</span>
+              <input type="text" id="in-dodge-label" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Celebration Keepsake Note</span>
+            <textarea id="in-celebrate-note" rows="3"></textarea>
+          </label>
+        </div>
+
+        <!-- TAB: Share & Persistence -->
+        <div class="studio-pane" data-pane="share">
+          <div class="share-status-card" id="share-status-card">
+            <div class="share-status-icon">✦</div>
+            <div>
+              <strong id="share-status-title">Saved locally in this browser</strong>
+              <p id="share-status-desc">Generate a shareable link that packs your custom text and compressed photos into the URL hash — 100% free, zero servers.</p>
+            </div>
+          </div>
+
+          <button class="btn-romantic-primary btn-full" id="btn-generate-link" type="button">
+            Generate &amp; Copy Share Link
+          </button>
+
+          <label class="field">
+            <span>Generated Link Preview</span>
+            <textarea id="out-share-link" rows="3" readonly placeholder="Click above to generate your shareable URL..."></textarea>
+          </label>
+
+          <div class="share-actions-grid">
+            <button class="btn-soft-action" id="btn-preview-recipient" type="button">Preview as Her →</button>
+            <button class="btn-soft-action" id="btn-export-html" type="button">Export Standalone HTML</button>
+            <button class="btn-soft-action" id="btn-export-json" type="button">Save Backup (.json)</button>
+            <label class="btn-soft-action btn-file-label">
+              Load Backup (.json)
+              <input type="file" id="in-import-json" accept="application/json" hidden />
+            </label>
+          </div>
+
+          <div class="danger-zone">
+            <button class="btn-danger-ghost" id="btn-reset-all" type="button">Reset Everything to Defaults</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-footer">
+        <span class="autosave-badge" id="autosave-badge">● Auto-saved</span>
+        <button class="btn-studio-preview" id="btn-studio-done" type="button">View Live Surprise</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
